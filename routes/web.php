@@ -14,8 +14,10 @@ Route::get('/', function () {
 });
 
 // Bisa dibuka tanpa login
-Route::get('/u/{username}', PublicProfileController::class)->name('public-profile');
-Route::get('/go/{link}', LinkClickController::class)->whereNumber('link')->name('link.go');
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/u/{username}', PublicProfileController::class)->name('public-profile');
+    Route::get('/go/{link}', LinkClickController::class)->whereNumber('link')->name('link.go');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');
