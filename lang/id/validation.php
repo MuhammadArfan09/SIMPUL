@@ -17,5 +17,6 @@ return [
     'uploaded' => ':Attribute gagal diunggah.',
     'url' => ':Attribute harus berupa alamat http atau https yang valid.',
     'in' => 'Pilihan :attribute tidak valid.',
-    'attributes' => ['name' => 'nama', 'title' => 'judul', 'url' => 'alamat'],
+    'attributes' => ['name' => 'nama', 'title' => 'judul', 'url' => 'alamat', 'current_password' => 'password saat ini'],
+    'current_password' => 'Password saat ini salah.',
 ];

@@ -1,0 +1,19 @@
+{
+    "Profile Information": "Informasi akun",
+    "Update your account's profile information and email address.": "Ubah nama dan alamat email akunmu.",
+    "Name": "Nama",
+    "Email": "Email",
+    "Save": "Simpan",
+    "Saved.": "Tersimpan.",
+    "Update Password": "Ganti password",
+    "Ensure your account is using a long, random password to stay secure.": "Gunakan password yang panjang dan sulit ditebak.",
+    "Current Password": "Password saat ini",
+    "New Password": "Password baru",
+    "Confirm Password": "Ulangi password",
+    "Delete Account": "Hapus akun",
+    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.": "Akun, profil, tautan, dan statistikmu akan dihapus permanen. Catat dulu data yang masih kamu perlukan.",
+    "Are you sure you want to delete your account?": "Yakin ingin menghapus akun?",
+    "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Semua data akan dihapus permanen. Masukkan password untuk mengonfirmasi.",
+    "Password": "Password",
+    "Cancel": "Batal"
+}
