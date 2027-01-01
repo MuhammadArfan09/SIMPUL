@@ -27,6 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/tautan', [LinkController::class, 'index'])->name('links.index');
     Route::post('/dashboard/tautan', [LinkController::class, 'store'])->name('links.store');
     Route::delete('/dashboard/tautan/{link}', [LinkController::class, 'destroy'])->name('links.destroy');
+    Route::put('/dashboard/tautan/{link}', [LinkController::class, 'update'])->name('links.update');
+    Route::patch('/dashboard/tautan/{link}/status', [LinkController::class, 'toggle'])->name('links.toggle');
+    Route::patch('/dashboard/tautan/{link}/urutan', [LinkController::class, 'move'])->name('links.move');
 });
+
 
 require __DIR__.'/auth.php';
