@@ -12,7 +12,7 @@ class PublicProfileController extends Controller
         $profile = Profile::with('user')->where('username', strtolower($username))->firstOrFail();
         $links = $profile->user->links()->where('is_active', true)->orderBy('position')->get();
 
-        // kunjungan pemilik sendiri tidak dihitung
+        
         if ($request->user()?->id !== (int) $profile->user_id) {
             $profile->user->visits()->create(['visited_at' => now()]);
         }

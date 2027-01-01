@@ -6,6 +6,7 @@ use App\Http\Controllers\LinkController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileDetailsController;
 use App\Http\Controllers\PublicProfileController;
+use App\Http\Controllers\AppearanceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,6 +30,10 @@ Route::middleware('auth')->group(function () {
     // Profil publik
     Route::get('/dashboard/profil', [ProfileDetailsController::class, 'edit'])->name('profile-details.edit');
     Route::put('/dashboard/profil', [ProfileDetailsController::class, 'update'])->name('profile-details.update');
+
+    //Tampilan
+    Route::get('/dashboard/tampilan', [AppearanceController::class, 'edit'])->name('appearance.edit');
+    Route::put('/dashboard/tampilan', [AppearanceController::class, 'update'])->name('appearance.update');
 
     // Tautan
     Route::get('/dashboard/tautan', [LinkController::class, 'index'])->name('links.index');
