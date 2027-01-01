@@ -15,5 +15,7 @@ return [
     'image' => ':Attribute harus berupa gambar.',
     'mimes' => ':Attribute harus berformat: :values.',
     'uploaded' => ':Attribute gagal diunggah.',
-    'attributes' => ['name' => 'nama'],
+    'url' => ':Attribute harus berupa alamat http atau https yang valid.',
+    'in' => 'Pilihan :attribute tidak valid.',
+    'attributes' => ['name' => 'nama', 'title' => 'judul', 'url' => 'alamat'],
 ];

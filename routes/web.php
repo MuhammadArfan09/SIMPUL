@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\LinkController;
 use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileDetailsController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,13 +14,19 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    // Pengaturan akun (bawaan Breeze)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-Route::middleware('auth')->group(function () {
+
+    // Profil publik
     Route::get('/dashboard/profil', [ProfileDetailsController::class, 'edit'])->name('profile-details.edit');
     Route::put('/dashboard/profil', [ProfileDetailsController::class, 'update'])->name('profile-details.update');
+
+    // Tautan
+    Route::get('/dashboard/tautan', [LinkController::class, 'index'])->name('links.index');
+    Route::post('/dashboard/tautan', [LinkController::class, 'store'])->name('links.store');
+    Route::delete('/dashboard/tautan/{link}', [LinkController::class, 'destroy'])->name('links.destroy');
 });
 
 require __DIR__.'/auth.php';
