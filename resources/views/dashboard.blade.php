@@ -7,4 +7,9 @@
         <dt class="mt-4 text-sm text-abu">Bergabung sejak</dt>
         <dd class="font-semibold">{{ auth()->user()->created_at->translatedFormat('j F Y') }}</dd>
     </dl>
+    @if ($username = auth()->user()->profile?->username)
+        <a href="{{ route('public-profile', $username) }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-hijau underline">Lihat halaman publik</a>
+    @else
+        <a href="{{ route('profile-details.edit') }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-hijau underline">Buat username untuk halaman publikmu</a>
+    @endif
 </x-app-layout>

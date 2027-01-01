@@ -4,6 +4,7 @@ use App\Http\Controllers\LinkController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileDetailsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PublicProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,6 +13,7 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/u/{username}', PublicProfileController::class)->name('public-profile');
 
 Route::middleware('auth')->group(function () {
     // Pengaturan akun (bawaan Breeze)
