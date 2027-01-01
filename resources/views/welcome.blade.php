@@ -53,7 +53,9 @@
         </dl>
 
         @guest
-            <p class="mt-12 text-lg font-semibold">Mulai dengan membuat akunmu.</p>
+            <p class="mt-4 max-w-md text-abu">
+                Kumpulkan media sosial dan portofoliomu di satu halaman, lalu bagikan lewat satu alamat.
+            </p>
             <a href="{{ route('register') }}" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-hijau px-5 font-semibold text-white">
                 Daftar
             </a>
