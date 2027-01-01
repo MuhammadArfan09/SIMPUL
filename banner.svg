@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="240" viewBox="0 0 900 240"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Simpul — Rangkai tautan, hubungkan cerita.</title>
+  <desc id="desc">Banner Simpul dengan simbol tautan yang bergerak perlahan, judul, tagline, dan garis aksen yang tergambar.</desc>
+
+  <style>
+    text {
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .wordmark {
+      font-size: 52px;
+      font-weight: 760;
+      letter-spacing: -1.8px;
+      fill: #18372c;
+    }
+    .tagline {
+      font-size: 23px;
+      font-weight: 450;
+      letter-spacing: -0.25px;
+      fill: #607269;
+    }
+    .icon {
+      transform-origin: 112px 120px;
+      animation: float 4.2s ease-in-out infinite;
+    }
+    .intro {
+      opacity: 0;
+      animation: rise-in .85s .12s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    .tagline-in {
+      opacity: 0;
+      animation: rise-in .85s .3s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    .accent-line {
+      fill: none;
+      stroke: #79a990;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 150;
+      stroke-dashoffset: 150;
+      animation: draw-line 1s .62s ease-out forwards;
+    }
+    .spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkle 3.8s 1s ease-in-out infinite;
+    }
+    .orbit-dot { animation: orbit-pulse 3s ease-in-out infinite; }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+    @keyframes draw-line { to { stroke-dashoffset: 0; } }
+    @keyframes sparkle {
+      0%, 100% { opacity: .45; transform: scale(.88) rotate(0deg); }
+      50%      { opacity: 1; transform: scale(1.12) rotate(14deg); }
+    }
+    @keyframes orbit-pulse {
+      0%, 100% { opacity: .45; r: 4; }
+      50%      { opacity: 1; r: 6; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .wordmark { fill: #e3eee7; }
+      .tagline  { fill: #b0c2b7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+
+  <circle class="orbit-dot" cx="198" cy="63" r="4" fill="#9bc2a8"/>
+  <path class="spark" d="M211 165l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#b5d2bd"/>
+
+  <g class="icon" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 50 75 79c-12 12-12 31 0 43s31 12 43 0l29-29" stroke="#79a990" stroke-width="17"/>
+    <path d="M120 142 149 113c12-12 12-31 0-43s-31-12-43 0L77 99" stroke="#244f3e" stroke-width="17"/>
+    <path d="M91 93 109 111" stroke="#d9e9dd" stroke-width="13"/>
+    <circle cx="58" cy="122" r="4.5" fill="#79a990" stroke="none"/>
+    <circle cx="164" cy="69" r="4.5" fill="#79a990" stroke="none"/>
+  </g>
+
+  <g class="intro">
+    <text class="wordmark" x="250" y="108">Simpul</text>
+  </g>
+  <g class="tagline-in">
+    <text class="tagline" x="253" y="151">Rangkai tautan, hubungkan cerita.</text>
+  </g>
+  <path class="accent-line" d="M254 180 C292 180 335 180 390 180"/>
+</svg>
