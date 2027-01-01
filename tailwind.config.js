@@ -10,9 +10,17 @@ export default {
     ],
 
     theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+    extend: {
+        fontFamily: {
+            sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+        },
+            colors: {
+                tinta: '#17211D',
+                kertas: '#F7F6F2',
+                hijau: '#1F5C46',
+                bata: '#E4572E',
+                abu: '#5C6660',
+                garis: '#DDDCD3',
             },
         },
     },
