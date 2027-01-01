@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="simpul-banner-preview-white.png" alt="Simpul — Rangkai tautan, hubungkan cerita." width="900">
+  <img src="banner.svg" alt="Simpul — Rangkai tautan, hubungkan cerita." width="900">
 
   <p><strong>Satu halaman. Banyak kemungkinan.</strong></p>
 
