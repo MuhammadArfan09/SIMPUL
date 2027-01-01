@@ -49,7 +49,10 @@ class ProfileController extends Controller
         $user = $request->user();
 
         Auth::logout();
-
+        
+        if ($avatar = $user->profile?->avatar) {
+        \Illuminate\Support\Facades\Storage::disk('public')->delete($avatar);
+        }
         $user->delete();
 
         $request->session()->invalidate();

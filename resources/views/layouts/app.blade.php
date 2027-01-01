@@ -13,7 +13,7 @@
             <a href="{{ url('/') }}" class="text-xl font-extrabold">simpul<span class="text-bata">.</span></a>
 
             <nav class="mt-4 flex flex-wrap gap-1 md:mt-8 md:flex-col">
-                @foreach (['dashboard' => 'Ringkasan', 'profile.edit' => 'Pengaturan akun'] as $route => $label)
+                @foreach (['dashboard' => 'Ringkasan', 'profile-details.edit' => 'Profil', 'profile.edit' => 'Pengaturan akun'] as $route => $label)
                     <a href="{{ route($route) }}"
                        @class([
                            'flex min-h-11 items-center rounded-lg px-3 font-semibold',

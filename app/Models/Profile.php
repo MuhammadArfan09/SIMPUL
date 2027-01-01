@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Profile extends Model
 {
-    protected $fillable = ['username', 'bio'];
+    protected $fillable = ['username', 'bio', 'avatar'];
 }

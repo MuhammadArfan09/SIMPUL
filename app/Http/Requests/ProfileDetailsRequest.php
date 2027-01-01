@@ -28,6 +28,7 @@ class ProfileDetailsRequest extends FormRequest
                 \Illuminate\Validation\Rule::unique('profiles')->ignore($this->user()->id, 'user_id'),
             ],
             'bio' => ['nullable', 'string', 'max:160'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }
