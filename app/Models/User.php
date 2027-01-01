@@ -37,4 +37,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Link::class);
     }
+    public function visits(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ProfileVisit::class);
+    }
     }

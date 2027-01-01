@@ -22,7 +22,7 @@
             @forelse ($links as $link)
                 <li class="flex items-center">
                     <span class="-ml-[7px] h-3 w-3 shrink-0 rounded-full bg-bata"></span>
-                    <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="ml-4 min-w-0 flex-1 rounded-lg border border-garis bg-white px-4 py-3 hover:border-hijau">
+                    <a href="{{ route('link.go', $link->id) }}" target="_blank" rel="noopener noreferrer" class="ml-4 min-w-0 flex-1 rounded-lg border border-garis bg-white px-4 py-3 hover:border-hijau">
                         <span class="block break-words font-semibold">{{ $link->title }}</span>
                         <span class="block text-sm text-abu">{{ ucfirst($link->platform) }}</span>
                     </a>
