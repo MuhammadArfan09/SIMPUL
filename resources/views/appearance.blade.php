@@ -1,20 +1,31 @@
 <x-app-layout>
-    @php
-        $pilihan = $profile->only(array_keys(\App\Models\Profile::OPTIONS));
-        $warna = ['hijau' => '#1F5C46', 'bata' => '#B23A18', 'biru' => '#1D4E89'];
-    @endphp
+    @php($warna = ['hijau' => '#1F5C46', 'bata' => '#B23A18', 'biru' => '#1D4E89'])
 
-    <div x-data="{ pilihan: @js($pilihan) }" class="grid gap-10 lg:grid-cols-[1fr_300px]">
-        <div>
+    <div x-data="{ dasar: @js(route('public-profile', $profile->username)), pilihan: @js($profile->only(array_keys(\App\Models\Profile::OPTIONS))) }"
+         class="grid max-w-5xl gap-10 lg:grid-cols-[1fr_300px]">
+        <div class="min-w-0">
             <h1 class="text-2xl font-extrabold">Tampilan</h1>
             @if (session('status'))
                 <p role="status" class="mt-3 font-semibold text-hijau">{{ session('status') }}</p>
             @endif
 
-            <form method="POST" action="{{ route('appearance.update') }}" class="mt-6 space-y-6">
+            <form method="POST" action="{{ route('appearance.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
                 @csrf @method('PUT')
 
-                @foreach (['theme' => 'Tema', 'accent_color' => 'Warna aksen', 'button_style' => 'Model tombol', 'profile_layout' => 'Posisi profil'] as $field => $label)
+                <fieldset>
+                    <legend class="font-semibold">Wallpaper</legend>
+                    @if ($profile->wallpaper)
+                        <img src="{{ asset('storage/'.$profile->wallpaper) }}" alt="Wallpaper saat ini" class="mt-2 h-32 w-20 rounded-lg object-cover">
+                        <label class="flex min-h-11 items-center gap-2 text-sm">
+                            <input type="checkbox" name="hapus_wallpaper" value="1" class="rounded border-garis text-hijau"> Hapus wallpaper ini
+                        </label>
+                    @endif
+                    <input type="file" name="wallpaper" accept="image/jpeg,image/png,image/webp" aria-label="Pilih gambar wallpaper" class="mt-2 w-full">
+                    <p class="mt-1 text-sm text-abu">JPG, PNG, atau WebP, maks. 2 MB. Muncul setelah disimpan. Selama wallpaper aktif, tema diabaikan dan teks menjadi terang.</p>
+                    <x-input-error :messages="$errors->get('wallpaper')" class="mt-2" />
+                </fieldset>
+
+                @foreach (['theme' => 'Tema', 'accent_color' => 'Warna aksen', 'button_style' => 'Tombol', 'profile_layout' => 'Posisi profil'] as $field => $label)
                     <fieldset>
                         <legend class="font-semibold">{{ $label }}</legend>
                         <div class="mt-2 flex flex-wrap gap-2">
@@ -34,17 +45,10 @@
                     </fieldset>
                 @endforeach
 
-                <p class="text-sm text-abu">Perubahan baru tersimpan setelah tombol Simpan ditekan.</p>
                 <x-primary-button>Simpan</x-primary-button>
             </form>
         </div>
 
-        <div class="lg:sticky lg:top-6 lg:self-start">
-            <div class="mx-auto w-full max-w-[300px] rounded-[44px] border-[10px] border-tinta bg-tinta">
-                <iframe title="Pratinjau halaman publik" class="h-[580px] w-full rounded-[34px] bg-white"
-                    :src="'{{ route('public-profile', $profile->username) }}?' + new URLSearchParams(pilihan)"></iframe>
-            </div>
-            <a href="{{ route('public-profile', $profile->username) }}" target="_blank" class="mt-3 block text-center font-semibold text-hijau underline">Buka halaman publik</a>
-        </div>
+        <x-pratinjau-hp x-bind:src="dasar + '?pratinjau=1&' + new URLSearchParams(pilihan)" />
     </div>
 </x-app-layout>

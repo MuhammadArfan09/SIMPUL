@@ -2,7 +2,6 @@
     <h1 class="text-2xl font-extrabold">Analitik</h1>
     <p class="mt-4">Kunjungan profil: <strong>{{ $visits }}</strong></p>
     <p class="text-sm text-abu">Dihitung per pemuatan halaman. Kunjunganmu sendiri saat login tidak dihitung.</p>
-
     <ul class="mt-6 max-w-lg divide-y divide-garis">
         @forelse ($links as $link)
             <li class="flex justify-between gap-4 py-3">
