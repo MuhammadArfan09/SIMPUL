@@ -12,8 +12,14 @@ class PublicProfileController extends Controller
         $profile = Profile::with('user')->where('username', strtolower($username))->firstOrFail();
         $links = $profile->user->links()->where('is_active', true)->orderBy('position')->get();
 
-        
-        if ($request->user()?->id !== (int) $profile->user_id) {
+        if ($request->user()?->id === (int) $profile->user_id) {
+            // pratinjau: hanya mengubah tampilan, tidak disimpan
+            foreach (Profile::OPTIONS as $field => $options) {
+                if (in_array($request->query($field), $options, true)) {
+                    $profile->$field = $request->query($field);
+                }
+            }
+        } else {
             $profile->user->visits()->create(['visited_at' => now()]);
         }
 
