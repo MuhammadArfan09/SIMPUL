@@ -48,10 +48,10 @@
             @forelse ($links as $link)
                 <li>
                     <a href="{{ route('link.go', $link->id) }}" target="_blank" rel="noopener noreferrer"
-                       class="flex min-h-14 items-center gap-3 border-2 px-4 py-3 transition hover:shadow-lg motion-safe:hover:-translate-y-0.5 active:scale-[0.98] {{ $sudut }}" style="{{ $tombol }}">
+                       class="flex min-h-14 items-center gap-3 border-2 px-4 py-3 group transition duration-300 ease-out hover:shadow-md active:scale-[0.99] {{ $sudut }}" style="{{ $tombol }}">
                         <x-ikon :platform="$link->platform" class="h-5 w-5 shrink-0" />
                         <span class="min-w-0 flex-1 break-words text-center font-semibold">{{ $link->title }}</span>
-                        <span class="w-5 shrink-0"></span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0 -translate-x-1 opacity-0 transition duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
                 </li>
             @empty

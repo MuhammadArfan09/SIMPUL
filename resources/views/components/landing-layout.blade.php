@@ -17,10 +17,10 @@
 
             <div class="flex items-center gap-2">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex min-h-11 items-center rounded-lg bg-hijau transition hover:brightness-125 px-4 font-semibold text-white">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="inline-flex min-h-11 items-center rounded-lg bg-hijau transition duration-300 ease-out hover:brightness-110 px-4 font-semibold text-white">Dashboard</a>
                 @else
                     <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center px-3 font-semibold">Masuk</a>
-                    <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center rounded-lg bg-hijau transition hover:brightness-125 px-4 font-semibold text-white">Daftar</a>
+                    <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center rounded-lg bg-hijau transition duration-300 ease-out hover:brightness-110 px-4 font-semibold text-white">Daftar</a>
                 @endauth
             </div>
         </nav>

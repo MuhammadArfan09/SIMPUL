@@ -8,7 +8,7 @@
                 SIMPUL sedang dibangun untuk mengumpulkan media sosial dan portofoliomu di satu halaman.
             </p>
             @guest
-                <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-hijau transition hover:brightness-125 px-5 font-semibold text-white">
+                <a href="{{ route('register') }}" class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-hijau transition duration-300 ease-out hover:brightness-110 px-5 font-semibold text-white">
                     Buat akun
                 </a>
             @endguest
@@ -124,7 +124,7 @@
             <p class="mt-4 max-w-md text-abu">
                 Kumpulkan media sosial dan portofoliomu di satu halaman, lalu bagikan lewat satu alamat.
             </p>
-            <a href="{{ route('register') }}" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-hijau transition hover:brightness-125 px-5 font-semibold text-white">
+            <a href="{{ route('register') }}" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-hijau transition duration-300 ease-out hover:brightness-110 px-5 font-semibold text-white">
                 Daftar
             </a>
         @endguest
