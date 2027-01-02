@@ -48,7 +48,7 @@
             @forelse ($links as $link)
                 <li>
                     <a href="{{ route('link.go', $link->id) }}" target="_blank" rel="noopener noreferrer"
-                       class="flex min-h-14 items-center gap-3 border-2 px-4 py-3 {{ $sudut }}" style="{{ $tombol }}">
+                       class="flex min-h-14 items-center gap-3 border-2 px-4 py-3 transition hover:shadow-lg motion-safe:hover:-translate-y-0.5 active:scale-[0.98] {{ $sudut }}" style="{{ $tombol }}">
                         <x-ikon :platform="$link->platform" class="h-5 w-5 shrink-0" />
                         <span class="min-w-0 flex-1 break-words text-center font-semibold">{{ $link->title }}</span>
                         <span class="w-5 shrink-0"></span>
