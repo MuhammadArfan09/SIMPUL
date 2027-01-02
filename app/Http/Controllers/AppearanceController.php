@@ -20,7 +20,7 @@ class AppearanceController extends Controller
 
     public function update(Request $request)
     {
-        $rules = ['wallpaper' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']];
+        $rules = ['wallpaper' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']];
         foreach (Profile::OPTIONS as $field => $options) {
             $rules[$field] = ['required', Rule::in($options)];
         }

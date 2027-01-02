@@ -21,7 +21,7 @@
                         </label>
                     @endif
                     <input type="file" name="wallpaper" accept="image/jpeg,image/png,image/webp" aria-label="Pilih gambar wallpaper" class="mt-2 w-full">
-                    <p class="mt-1 text-sm text-abu">JPG, PNG, atau WebP, maks. 2 MB. Muncul setelah disimpan. Selama wallpaper aktif, tema diabaikan dan teks menjadi terang.</p>
+                    <p class="mt-1 text-sm text-abu">JPG, PNG, atau WebP, maks. 5 MB. Muncul setelah disimpan. Selama wallpaper aktif, tema diabaikan dan teks menjadi terang.</p>
                     <x-input-error :messages="$errors->get('wallpaper')" class="mt-2" />
                 </fieldset>
 
